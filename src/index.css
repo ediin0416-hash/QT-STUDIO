@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-surface: #111111;
+  --color-accent-green: #00fa5e;
+  --color-accent-blue: #00e5ff;
+  --color-text-main: #ffffff;
+  --color-text-sub: #aaaaaa;
+  
+  --background-image-quantum-gradient: linear-gradient(90deg, var(--color-accent-green), var(--color-accent-blue));
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-main font-sans selection:bg-accent-blue/30;
+  }
+}
+
+.text-gradient {
+  @apply bg-quantum-gradient bg-clip-text text-transparent;
+}
+
+.btn-gradient-border {
+  position: relative;
+  @apply px-12 py-4 rounded-full font-bold transition-all duration-300;
+}
+
+.btn-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 2px;
+  background: var(--background-image-quantum-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+.btn-gradient-border:hover {
+  @apply bg-quantum-gradient text-black shadow-[0_10px_20px_rgba(0,229,255,0.2)] -translate-y-0.5;
+}
